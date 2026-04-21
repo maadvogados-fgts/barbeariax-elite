@@ -64,7 +64,8 @@ const globalLimiter = rateLimit({
   max: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS) || 100,
   message: { success: false, error: 'Muitas requisições. Aguarde alguns minutos.' },
   standardHeaders: true,
-  legacyHeaders: false
+  legacyHeaders: false,
+  validate: false // Desabilitar validação do trust proxy
 });
 app.use('/api/', globalLimiter);
 
@@ -72,7 +73,8 @@ app.use('/api/', globalLimiter);
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 5,
-  message: { success: false, error: 'Muitas tentativas de login. Aguarde 15 minutos.' }
+  message: { success: false, error: 'Muitas tentativas de login. Aguarde 15 minutos.' },
+  validate: false // Desabilitar validação do trust proxy
 });
 
 // Static files
